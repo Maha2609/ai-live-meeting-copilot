@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TwinMind - Live Suggestions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h2 class="title">TwinMind — Live Suggestions Web App</h2>
+
+  <!-- 🔥 API KEY + EXPORT -->
+  <div class="apiKeyBox">
+    <input 
+      type="text" 
+      id="apiKeyInput" 
+      placeholder="Enter Groq API Key" 
+    />
+    <button onclick="saveApiKey()">Save Key</button>
+    <button onclick="exportSession()">Export Session</button>
+  </div>
+
+  <!-- 🔥 SETTINGS PANEL -->
+  <div class="apiKeyBox" style="margin-top:10px;">
+    <h3 style="margin-bottom:8px;">⚙️ Prompt Settings</h3>
+
+    <textarea 
+      id="suggestionPrompt" 
+      placeholder="Suggestion Prompt (Live Suggestions)"
+      rows="4"
+    ></textarea>
+
+    <textarea 
+      id="chatPrompt" 
+      placeholder="Chat Prompt (Detailed Answers)"
+      rows="3"
+    ></textarea>
+
+    <!-- ✅ FIXED ID -->
+    <input 
+      type="number" 
+      id="contextWindow" 
+      placeholder="Context window (words, e.g. 200)" 
+    />
+
+    <button onclick="saveSettings()">Save Settings</button>
+  </div>
+
+  <div class="container">
+
+    <!-- LEFT -->
+    <div class="column">
+      <div class="header">
+        <span>1. MIC & TRANSCRIPT</span>
+        <span id="status">IDLE</span>
+      </div>
+
+      <button id="micBtn">Start Mic</button>
+
+      <div id="transcriptBox">
+        <p class="placeholder">Transcript will appear here...</p>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="column">
+      <div class="header">
+        <span>2. LIVE SUGGESTIONS</span>
+        <span id="batchCount">0 BATCHES</span>
+      </div>
+
+      <button id="reloadBtn">Reload Suggestions</button>
+
+      <div id="suggestionsBox">
+        <p class="placeholder">Suggestions will appear here...</p>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="column">
+      <div class="header">
+        <span>3. CHAT</span>
+        <span>SESSION</span>
+      </div>
+
+      <div id="chatBox">
+        <p class="placeholder">Chat messages will appear here...</p>
+      </div>
+
+      <div class="chatInput">
+        <input 
+          type="text" 
+          id="chatInput" 
+          placeholder="Ask anything..." 
+        />
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+  <!-- ✅ AUTO-FILL SAVED API KEY -->
+  <script>
+    const savedKey = localStorage.getItem("groq_api_key");
+    if (savedKey) {
+      document.getElementById("apiKeyInput").value = savedKey;
+    }
+  </script>
+
+</body>
+</html>

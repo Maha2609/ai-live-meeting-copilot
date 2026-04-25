@@ -9,7 +9,13 @@ const FormData = require("form-data");
 const app = express();
 const PORT = 5000;
 
-app.use(cors());
+// ✅ UPDATED CORS (FIX)
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type", "x-api-key"]
+}));
+
 app.use(express.json());
 
 const upload = multer({ storage: multer.memoryStorage() });
@@ -19,7 +25,6 @@ const upload = multer({ storage: multer.memoryStorage() });
 // ==========================
 async function callGroq(apiKey, payload) {
   try {
-    // Try GPT-OSS first
     return await axios.post(
       "https://api.groq.com/openai/v1/chat/completions",
       { ...payload, model: "gpt-oss-120b" },
@@ -82,7 +87,7 @@ app.post("/transcribe", upload.single("audio"), async (req, res) => {
 });
 
 // ==========================
-// 🤖 CHAT (WITH CONTEXT)
+// 🤖 CHAT
 // ==========================
 app.post("/chat", async (req, res) => {
   try {
@@ -93,7 +98,6 @@ app.post("/chat", async (req, res) => {
       return res.json({ reply: "⚠️ Missing data" });
     }
 
-    // 🔥 CONTEXT WINDOW (last 400 words)
     const context = (transcript || "")
       .split(" ")
       .slice(-400)
@@ -125,7 +129,7 @@ app.post("/chat", async (req, res) => {
 });
 
 // ==========================
-// 💡 SUGGESTIONS (SMART)
+// 💡 SUGGESTIONS
 // ==========================
 app.post("/suggestions", async (req, res) => {
   try {
@@ -136,7 +140,6 @@ app.post("/suggestions", async (req, res) => {
       return res.json({ suggestions: [] });
     }
 
-    // 🔥 CONTEXT WINDOW (last 200 words)
     const context = transcript.split(" ").slice(-200).join(" ");
 
     const systemPrompt =

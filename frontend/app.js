@@ -1,3 +1,6 @@
+// ✅ BACKEND BASE URL (single place)
+const BASE_URL = "https://twinmind-backend-30x3.onrender.com";
+
 // ==========================
 // ELEMENTS
 // ==========================
@@ -179,7 +182,7 @@ async function startRecording() {
       fd.append("audio", blob, "chunk.webm");
 
       try {
-        const res = await fetch("http://localhost:5000/transcribe", {
+        const res = await fetch(`${BASE_URL}/transcribe`, {
           method: "POST",
           headers: { "x-api-key": getApiKey() },
           body: fd
@@ -238,7 +241,7 @@ async function fetchSuggestions() {
       .slice(-settings.contextWindow)
       .join(" ");
 
-    const res = await fetch("http://localhost:5000/suggestions", {
+    const res = await fetch(`${BASE_URL}/suggestions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -277,7 +280,7 @@ async function fetchSuggestions() {
         const aiMsg = addChatMessage("assistant", "Thinking...");
 
         try {
-          const res = await fetch("http://localhost:5000/chat", {
+          const res = await fetch(`${BASE_URL}/chat`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -347,7 +350,7 @@ async function sendMessage() {
   chatInput.value = "";
 
   try {
-    const res = await fetch("http://localhost:5000/chat", {
+    const res = await fetch(`${BASE_URL}/chat`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
